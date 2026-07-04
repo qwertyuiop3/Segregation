@@ -12,16 +12,11 @@ void __thiscall Redirected_Post_Data_Update(void* Entity, void* Unknown_Paramete
 
 	if ((__builtin_memcmp(Origin, Previous_Origin, sizeof(float[3])) != 0) + (*(float*)((unsigned __int32)Entity + 604) != *(float*)((unsigned __int32)Entity + 608)) + (*(float*)((unsigned __int32)Entity + 45624) != Player_Data->Networked_Angle[0]) != 0)
 	{
-		if (*(float*)((unsigned __int32)Entity + 604) == *(float*)((unsigned __int32)Entity + 608))
-		{
-			*(float*)((unsigned __int32)Entity + 604) = (*(Global_Variables_Structure**)((unsigned __int32)Client_Module + 10871344))->Time;
-		}
-
 		Player_Data->Simulated = 1;
 
 		if (Interface_Target_On_Simulation.Get_Integer() == 2)
 		{
-			if (__builtin_powf(Origin[0] - Previous_Origin[0], 2.f) + __builtin_powf(Origin[1] - Previous_Origin[1], 2.f) + __builtin_powf(Origin[2] - Previous_Origin[2], 2.f) > 4096.f)
+			if (__builtin_fabsf(Origin[0] - Previous_Origin[0]) + __builtin_fabsf(Origin[1] - Previous_Origin[1]) + __builtin_fabsf(Origin[2] - Previous_Origin[2]) > 64.f)
 			{
 				Player_Data->Simulated = 0;
 			}

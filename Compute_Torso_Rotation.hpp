@@ -1,12 +1,5 @@
-void* Original_Compute_Torso_Rotation_Caller;
-
-void __thiscall Redirected_Compute_Torso_Rotation(void* Animation_State)
+__int8 Compute_Torso_Rotation(void* Animation_State)
 {
-	if (__builtin_return_address(0) == (void*)((unsigned __int32)Client_Module + 3882990))
-	{
-		(decltype(&Redirected_Compute_Torso_Rotation)(Original_Compute_Torso_Rotation_Caller))(Animation_State);
-	}
-
 	void* Entity = *(void**)((unsigned __int32)Animation_State + 96);
 
 	if (Interface_Bruteforce.Get_Integer() == 1)
@@ -38,8 +31,22 @@ void __thiscall Redirected_Compute_Torso_Rotation(void* Animation_State)
 					}
 
 					Set_Pose_Parameter_Type((unsigned __int32)Client_Module + 1676480)(Entity, (char*)"body_yaw", __builtin_remainderf(*(float*)((unsigned __int32)Animation_State + 120) - *(float*)((unsigned __int32)Animation_State + 128), 360.f) * Interface_Bruteforce_Relative.Get_Floating_Point());
+
+					return 1;
 				}
 			}
 		}
+	}
+
+	return 0;
+}
+
+void* Original_Compute_Torso_Rotation_Caller;
+
+void __thiscall Redirected_Compute_Torso_Rotation(void* Animation_State)
+{
+	if (Compute_Torso_Rotation(Animation_State) == 0)
+	{
+		(decltype(&Redirected_Compute_Torso_Rotation)(Original_Compute_Torso_Rotation_Caller))(Animation_State);
 	}
 }

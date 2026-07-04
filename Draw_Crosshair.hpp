@@ -4,7 +4,7 @@ void Redirected_Draw_Crosshair()
 
 	auto Uber_Alles = [&](__int32 Scale, __int32 X, __int32 Radius, __int32 Additional_Angle, __int32 Y) -> void
 	{
-		using Set_Color_Type = void(__thiscall**)(void* Surface, unsigned __int8 Red, unsigned __int8 Green, unsigned __int8 Blue, unsigned __int8 Alpha);
+		using Set_Color_Type = void(__thiscall**)(void* Surface, __int32 Red, __int32 Green, __int32 Blue, __int32 Alpha);
 
 		void* Surface = *(void**)((unsigned __int32)Client_Module + 83370428);
 
@@ -99,7 +99,7 @@ void Redirected_Draw_Crosshair()
 
 		Draw_Uber_Alles_Label:
 		{
-			float Distance = Absolute_Rotation_Angle < (720.f - Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point()) ? min((Absolute_Rotation_Angle - 360.f) / Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point(), 1.f) : (720.f - Absolute_Rotation_Angle) / Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point();
+			float Distance = Absolute_Rotation_Angle < 720.f - Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point() ? min((Absolute_Rotation_Angle - 360.f) / Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point(), 1.f) : (720.f - Absolute_Rotation_Angle) / Interface_Uber_Alles_Multiplicative_Interval.Get_Floating_Point();
 
 			Uber_Alles(Interface_Uber_Alles_Scale.Get_Integer() - (Interface_Uber_Alles_Scale.Get_Integer() - Interface_Uber_Alles_Multiplicative_Scale.Get_Integer()) * Distance, Screen_Width, Interface_Uber_Alles_Multiplicative_Radius.Get_Integer() * Distance, Uber_Alles_Number * 360 / Interface_Uber_Alles_Multiplicative.Get_Integer(), Screen_Height);
 

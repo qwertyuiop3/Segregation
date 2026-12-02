@@ -2,7 +2,7 @@ void* Original_Post_Data_Update_Caller;
 
 void __thiscall Redirected_Post_Data_Update(void* Entity, void* Unknown_Parameter)
 {
-	if (*(float*)((unsigned __int32)Entity + 104) != *(float*)((unsigned __int32)Entity + 108))
+	if (*(float*)((unsigned __int32)Entity + 96) != *(float*)((unsigned __int32)Entity + 100))
 	{
 		Player_Data_Structure* Player_Data = &Players_Data[*(__int32*)((unsigned __int32)Entity + 72)];
 

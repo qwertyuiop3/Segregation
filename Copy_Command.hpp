@@ -181,7 +181,9 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 			float Move_Right[3];
 
-			Angle_Vectors(Angles, Move_Forward, Move_Right, nullptr);
+			float Move_Up[3];
+
+			Angle_Vectors(Angles, Move_Forward, Move_Right, Move_Up);
 
 			if (Move_Type == 2)
 			{
@@ -201,6 +203,14 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 			}
 			else
 			{
+				float Ladder_Move[3][3];
+
+				Get_Ladder_Move(Ladder_Move[0], Move_Forward, 1.f, Move_Forward, 0.f, Ladder_Normal);
+
+				Get_Ladder_Move(Ladder_Move[1], Move_Right, 1.f, Move_Right, 0.f, Ladder_Normal);
+
+				Get_Ladder_Move(Ladder_Move[2], Move_Up, 1.f, Move_Up, 0.f, Ladder_Normal);
+
 				static float Solutions[9][3] =
 				{
 					{ -200.f },
@@ -230,18 +240,41 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 				Traverse_Solutions_Label:
 				{
+					Ladder_Move[0][0] = (Ladder_Move[0][0] * Solutions[Solution_Number][0]) - Desired_Move[0];
+
+					Ladder_Move[0][1] = (Ladder_Move[0][1] * Solutions[Solution_Number][0]) - Desired_Move[1];
+
+					Ladder_Move[0][2] = (Ladder_Move[0][2] * Solutions[Solution_Number][0]) - Desired_Move[2];
+
+					Ladder_Move[1][0] = Ladder_Move[1][0] * Solutions[Solution_Number][1];
+
+					Ladder_Move[1][1] = Ladder_Move[1][1] * Solutions[Solution_Number][1];
+
+					Ladder_Move[1][2] = Ladder_Move[1][2] * Solutions[Solution_Number][1];
+
+					Ladder_Move[2][0] = Ladder_Move[2][0] * Solutions[Solution_Number][1];
+
+					Ladder_Move[2][1] = Ladder_Move[2][1] * Solutions[Solution_Number][1];
+
+					Ladder_Move[2][2] = Ladder_Move[2][2] * Solutions[Solution_Number][1];
+
 					auto Calculate_Deviation = [&](float Rotation) -> float
 					{
-						Angles[2] = Rotation;
+						float Side[2] = { __builtin_cosf(Rotation), __builtin_sinf(Rotation) };
 
-						Angle_Vectors(Angles, nullptr, Move_Right, nullptr);
+						float Deviation[3] =
+						{
+							Ladder_Move[0][0] + (Ladder_Move[1][0] * Side[0] - Ladder_Move[2][0] * Side[1]),
 
-						Get_Ladder_Move(Move, Move_Forward, Solutions[Solution_Number][0], Move_Right, Solutions[Solution_Number][1], Ladder_Normal);
+							Ladder_Move[0][1] + (Ladder_Move[1][1] * Side[0] - Ladder_Move[2][1] * Side[1]),
 
-						return __builtin_powf(Move[0] - Desired_Move[0], 2.f) + __builtin_powf(Move[1] - Desired_Move[1], 2.f) + __builtin_powf(Move[2] - Desired_Move[2], 2.f);
+							Ladder_Move[0][2] + (Ladder_Move[1][2] * Side[0] - Ladder_Move[2][2] * Side[1])
+						};
+
+						return __builtin_fabsf(Deviation[0]) + __builtin_fabsf(Deviation[1]) + __builtin_fabsf(Deviation[2]);
 					};
 
-					float Rotations[3] = { 0.f, 15.875f };
+					float Rotations[3] = { 0.f, 0.141808f };
 
 					float Deviations[3] = { Calculate_Deviation(Rotations[0]) };
 
@@ -261,7 +294,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 							Rotations[2] = Rotations[0] + (Rotations[0] - Rotations[1]);
 
 							Deviations[2] = Calculate_Deviation(Rotations[2]);
-							
+
 							if (Deviations[0] > Deviations[2])
 							{
 								Rotations[1] = Rotations[0] + (Rotations[0] - Rotations[1]) * 0.875f;
@@ -274,7 +307,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 							}
 							else
 							{
-								Rotations[1] = Rotations[0] - (Rotations[0] - Rotations[1]) * 0.125f * __builtin_copysignf(1.f, Deviations[2] - Deviations[1]);
+								Rotations[1] = Rotations[0] - (Rotations[0] - Rotations[1]) * 0.125f;
 
 								Deviations[1] = Calculate_Deviation(Rotations[1]);
 							}
@@ -290,7 +323,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 					{
 						Least_Deviation = Deviations[0];
 
-						Solutions[Solution_Number][2] = Rotations[0];
+						Solutions[Solution_Number][2] = Rotations[0] * 180.f / 3.1415927f;
 
 						Solution = Solution_Number;
 					}
@@ -387,7 +420,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 			static float Local_Networked_Origin[3];
 
-			if (__builtin_powf(Local_Networked_Origin[0] - Local_Origin[0], 2.f) + __builtin_powf(Local_Networked_Origin[1] - Local_Origin[1], 2.f) + __builtin_powf(Local_Networked_Origin[2] - Local_Origin[2], 2.f) > 4096.f)
+			if (__builtin_fabsf(Local_Networked_Origin[0] - Local_Origin[0]) + __builtin_fabsf(Local_Networked_Origin[1] - Local_Origin[1]) + __builtin_fabsf(Local_Networked_Origin[2] - Local_Origin[2]) > 64.f)
 			{
 				Send_Packet_Label:
 				{
@@ -471,7 +504,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 												__builtin_fabs(Corrected_Latency - (Global_Variables->Tick_Number * Global_Variables->Interval_Per_Tick + Latency - Entity_Time)) <= 0.2,
 
-												__builtin_powf(Local_Origin[0] - Entity_Origin[0], 2.f) + __builtin_powf(Local_Origin[1] - Entity_Origin[1], 2.f) + __builtin_powf(Local_Origin[2] - Entity_Origin[2], 2.f)
+												__builtin_fabsf(Local_Origin[0] - Entity_Origin[0]) + __builtin_fabsf(Local_Origin[1] - Entity_Origin[1]) + __builtin_fabsf(Local_Origin[2] - Entity_Origin[2])
 											};
 
 											Target.Valid *= *(__int32*)((unsigned __int64)Entity + 256) == *(__int32*)((unsigned __int64)Player_Data->Data + 256);
@@ -957,7 +990,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 													*(__int8*)((unsigned __int64)Ray + 72) = 1;
 
-													*(__int8*)((unsigned __int64)Ray + 73) = __builtin_powf(Delta[0], 2.f) + __builtin_powf(Delta[1], 2.f) + __builtin_powf(Delta[2], 2.f) != 0.f;
+													*(__int8*)((unsigned __int64)Ray + 73) = __builtin_fabsf(Delta[0]) + __builtin_fabsf(Delta[1]) + __builtin_fabsf(Delta[2]) != 0.f;
 												}
 											};
 

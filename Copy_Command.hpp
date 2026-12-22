@@ -214,7 +214,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 				{
 					Get_Ladder_Move(Command->Move, Move_Forward, Solutions[Solution_Number][0], Move_Right, Solutions[Solution_Number][1]);
 
-					float Deviation = __builtin_powf(Command->Move[0] - Desired_Move[0], 2.f) + __builtin_powf(Command->Move[1] - Desired_Move[1], 2.f) + __builtin_powf(Command->Move[2] - Desired_Move[2], 2.f);
+					float Deviation = __builtin_fabsf(Command->Move[0] - Desired_Move[0]) + __builtin_fabsf(Command->Move[1] - Desired_Move[1]) + __builtin_fabsf(Command->Move[2] - Desired_Move[2]);
 
 					if (Deviation < Least_Deviation)
 					{
@@ -331,7 +331,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 					if (Predicted_Choked_Commands < Interface_Maximum_Choked_Commands.Integer)
 					{
-						Predicted_Send_Packet = __builtin_powf(Local_Networked_Origin[0] - Local_Origin[0], 2.f) + __builtin_powf(Local_Networked_Origin[1] - Local_Origin[1], 2.f) + __builtin_powf(Local_Networked_Origin[2] - Local_Origin[2], 2.f) > 4096.f;
+						Predicted_Send_Packet = __builtin_fabsf(Local_Networked_Origin[0] - Local_Origin[0]) + __builtin_fabsf(Local_Networked_Origin[1] - Local_Origin[1]) + __builtin_fabsf(Local_Networked_Origin[2] - Local_Origin[2]) > 64.f;
 					}
 				}
 			}
@@ -342,11 +342,11 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 					goto Send_Packet_Label;
 				}
 
-				Send_Packet = __builtin_powf(Local_Networked_Origin[0] - Local_Previous_Origin[0], 2.f) + __builtin_powf(Local_Networked_Origin[1] - Local_Previous_Origin[1], 2.f) + __builtin_powf(Local_Networked_Origin[2] - Local_Previous_Origin[2], 2.f) > 4096.f;
+				Send_Packet = __builtin_fabsf(Local_Networked_Origin[0] - Local_Previous_Origin[0]) + __builtin_fabsf(Local_Networked_Origin[1] - Local_Previous_Origin[1]) + __builtin_fabsf(Local_Networked_Origin[2] - Local_Previous_Origin[2]) > 64.f;
 
 				if (Send_Packet == 0)
 				{
-					Predicted_Send_Packet = __builtin_powf(Local_Networked_Origin[0] - Local_Origin[0], 2.f) + __builtin_powf(Local_Networked_Origin[1] - Local_Origin[1], 2.f) + __builtin_powf(Local_Networked_Origin[2] - Local_Origin[2], 2.f) > 4096.f;
+					Predicted_Send_Packet = __builtin_fabsf(Local_Networked_Origin[0] - Local_Origin[0]) + __builtin_fabsf(Local_Networked_Origin[1] - Local_Origin[1]) + __builtin_fabsf(Local_Networked_Origin[2] - Local_Origin[2]) > 64.f;
 
 					if (Predicted_Choked_Commands == Interface_Maximum_Choked_Commands.Integer)
 					{
@@ -378,7 +378,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 					goto Send_Packet_Label;
 				}
 
-				if (__builtin_powf(Local_Networked_Origin[0] - Local_Origin[0], 2.f) + __builtin_powf(Local_Networked_Origin[1] - Local_Origin[1], 2.f) + __builtin_powf(Local_Networked_Origin[2] - Local_Origin[2], 2.f) > 4096.f)
+				if (__builtin_fabsf(Local_Networked_Origin[0] - Local_Origin[0]) + __builtin_fabsf(Local_Networked_Origin[1] - Local_Origin[1]) + __builtin_fabsf(Local_Networked_Origin[2] - Local_Origin[2]) > 64.f)
 				{
 					goto Send_Packet_Label;
 				}
@@ -450,7 +450,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 									__builtin_fabsf(Corrected_Latency - (__int32)(Global_Variables->Tick_Number + (Interface_Alternative.Integer ^ 1) + (Latency - Entity_Time) / Global_Variables->Interval_Per_Tick + 0.5f) * Global_Variables->Interval_Per_Tick) <= 0.2f,
 
-									__builtin_powf(Local_Origin[0] - Entity_Origin[0], 2.f) + __builtin_powf(Local_Origin[1] - Entity_Origin[1], 2.f) + __builtin_powf(Local_Origin[2] - Entity_Origin[2], 2.f)
+									__builtin_fabsf(Local_Origin[0] - Entity_Origin[0]) + __builtin_fabsf(Local_Origin[1] - Entity_Origin[1]) + __builtin_fabsf(Local_Origin[2] - Entity_Origin[2])
 								};
 
 								if (Interface_Target_On_Simulation.Integer != 0)
@@ -614,7 +614,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 															if (Target->Valid == 1)
 															{
-																Redirected_Compute_Torso_Rotation((void*)(*(unsigned __int32*)((unsigned __int32)Target->Self + 3968) - 148));
+																Compute_Torso_Rotation((void*)(*(unsigned __int32*)((unsigned __int32)Target->Self + 3968) - 148));
 
 																using Setup_Bones_Type = __int8(__thiscall*)(void* Entity, void* Bones, __int32 Maximum_Bones, __int32 Mask, float Time);
 

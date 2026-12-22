@@ -1,6 +1,6 @@
 Redirection_Manager::Manager_Structure Precache_Manager;
 
-void Redirected_Precache(void* Material)
+__int8 Redirected_Precache(void* Material)
 {
 	using Get_Group_Type = char*(**)(void* Material);
 

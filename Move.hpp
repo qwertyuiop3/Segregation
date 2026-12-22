@@ -2,25 +2,25 @@ Redirection_Manager::Manager_Structure Move_Manager;
 
 void Redirected_Move(float Unknown_Parameter, __int8 Final)
 {
-	if (*(void**)((unsigned __int64)Client_Module + 6245272) != nullptr)
+	if (*(void**)((unsigned __int64)Client_Module + 6257816) != nullptr)
 	{
 		Redirected_Read_Packets(Final);
 
 		using Run_Prediction_Type = void(*)();
 
-		Run_Prediction_Type((unsigned __int64)Engine_Module + 599824)();
+		Run_Prediction_Type((unsigned __int64)Engine_Module + 608288)();
 
 		using Update_Animations_Type = void(*)();
 
-		Update_Animations_Type((unsigned __int64)Client_Module + 511520)();
+		Update_Animations_Type((unsigned __int64)Client_Module + 515600)();
 
 		using Fire_Events_Type = void(*)();
 
-		Fire_Events_Type((unsigned __int64)Engine_Module + 591312)();
+		Fire_Events_Type((unsigned __int64)Engine_Module + 599776)();
 
 		Update_Animation_Type = 1;
 
-		Update_Animations_Type((unsigned __int64)Client_Module + 511520)();
+		Update_Animations_Type((unsigned __int64)Client_Module + 515600)();
 
 		Update_Animation_Type = 0;
 	}

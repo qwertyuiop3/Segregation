@@ -2,7 +2,7 @@ void Uber_Alles(__int32 Scale, float Rotation_Angle, __int32 X, __int32 Radius, 
 {
 	using Set_Color_Type = void(**)(void* Surface, unsigned __int8 Red, unsigned __int8 Green, unsigned __int8 Blue, unsigned __int8 Alpha);
 
-	void* Surface = *(void**)((unsigned __int64)Client_Module + 7145552);
+	void* Surface = *(void**)((unsigned __int64)Client_Module + 7158016);
 
 	(*Set_Color_Type(*(unsigned __int64*)Surface + 88))(Surface, 0, 0, 0, 255);
 
@@ -83,7 +83,7 @@ Redirection_Manager::Manager_Structure Draw_Crosshair_Manager;
 
 void Redirected_Draw_Crosshair()
 {
-	*(__int32*)((unsigned __int64)Client_Module + 6756840) = 0;
+	*(__int32*)((unsigned __int64)Client_Module + 6769544) = 0;
 
 	static float Rotation_Angle;
 
@@ -95,7 +95,7 @@ void Redirected_Draw_Crosshair()
 
 	__int32 Screen_Height;
 
-	Get_Screen_Size_Type((unsigned __int64)Client_Module + 1777104)(&Screen_Width, &Screen_Height);
+	Get_Screen_Size_Type((unsigned __int64)Client_Module + 1793696)(&Screen_Width, &Screen_Height);
 
 	Screen_Width /= 2;
 
@@ -124,7 +124,7 @@ void Redirected_Draw_Crosshair()
 		}
 	}
 
-	Rotation_Angle = __builtin_remainderf(Rotation_Angle - (*(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5956224))->Frame_Time * Interface_Uber_Alles_Speed.Floating_Point, 1440.f);
+	Rotation_Angle = __builtin_remainderf(Rotation_Angle - (*(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5968512))->Frame_Time * Interface_Uber_Alles_Speed.Floating_Point, 1440.f);
 
 	if (Rotation_Angle > 0.f)
 	{

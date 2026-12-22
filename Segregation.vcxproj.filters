@@ -58,9 +58,6 @@
     <ClInclude Include="Precache.hpp">
       <Filter>Header++</Filter>
     </ClInclude>
-    <ClInclude Include="Calculate_Override_Model.hpp">
-      <Filter>Header++</Filter>
-    </ClInclude>
     <ClInclude Include="Packet_Start.hpp">
       <Filter>Header++</Filter>
     </ClInclude>

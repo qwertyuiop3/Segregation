@@ -6,12 +6,12 @@ Redirection_Manager::Manager_Structure Update_Animation_Manager;
 
 void Redirected_Update_Animation(void* Player)
 {
-	if (Player == *(void**)((unsigned __int64)Client_Module + 6245272))
+	if (Player == *(void**)((unsigned __int64)Client_Module + 6257816))
 	{
 		Byte_Manager::Copy_Bytes(1, (void*)((unsigned __int64)Player + 6824), sizeof(Update_Animation_Angles), Update_Animation_Angles);
 	}
 
-	Global_Variables_Structure* Global_Variables = *(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5956224);
+	Global_Variables_Structure* Global_Variables = *(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5968512);
 
 	float Previous_Frame_Time = Global_Variables->Frame_Time;
 

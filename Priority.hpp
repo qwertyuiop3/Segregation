@@ -42,14 +42,14 @@ void Get_Priorities()
 
 		char Name[132];
 
-		Get_Name_Type((unsigned __int64)Engine_Module + 459664)((void*)((unsigned __int64)Engine_Module + 4593056), Player_Number, Name);
+		Get_Name_Type((unsigned __int64)Engine_Module + 467904)((void*)((unsigned __int64)Engine_Module + 4597152), Player_Number, Name);
 
 		if (Name[0] != 0)
 		{
 			wprintf(L"[ ? ] \"%hs\" %i %i\n", Name, Player_Number, Players_Data[Player_Number].Priority);
 		}
 
-		if (Player_Number < (*(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5956224))->Maximum_Clients)
+		if (Player_Number < (*(Global_Variables_Structure**)((unsigned __int64)Client_Module + 5968512))->Maximum_Clients)
 		{
 			Player_Number += 1;
 

@@ -131,8 +131,10 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				FillConsoleOutputAttribute(Standard_Output_Handle, FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_RED | FOREGROUND_INTENSITY | BACKGROUND_RED, Console_Screen_Buffer_Information.dwSize.X * Console_Screen_Buffer_Information.dwSize.Y, Top_Left, &Characters_Written);
 
-				_putws(L"[ + ] Delimit Interface");
+				_putws(L"[ + ] Extend Interface");
 				{
+					Implement_Extended_Interface();
+
 					unsigned __int8 Cheat_Flag_Bytes[4] = { 254, 65, 44, 195 };
 
 					Byte_Manager::Copy_Bytes(0, (void*)538391351, sizeof(Cheat_Flag_Bytes), Cheat_Flag_Bytes);
@@ -140,11 +142,6 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 					*(__int8*)542242676 = 1;
 
 					Byte_Manager::Set_Bytes(0, (void*)537349277, 1, 235);
-				}
-
-				_putws(L"[ + ] Extend Interface");
-				{
-					Implement_Extended_Interface();
 				}
 
 				_putws(L"[ + ] Events");

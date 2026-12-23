@@ -24,6 +24,8 @@ void* Engine_Module;
 
 #include "Update_Animation.hpp"
 
+#include "Animation_Event.hpp"
+
 #include "Compute_Torso_Rotation.hpp"
 
 #include "Item_Post_Frame.hpp"
@@ -115,7 +117,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Byte_Manager::Copy_Bytes(0, (void*)((unsigned __int64)Engine_Module + 1309014), sizeof(Cheat_Flag_Bytes), Cheat_Flag_Bytes);
 
-					*(__int8*)((unsigned __int64)Engine_Module + 7540064 + 40) = 1;
+					*(__int8*)((unsigned __int64)Engine_Module + 7540104) = 1;
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Engine_Module + 1550922), 1, 235);
 				}
@@ -129,7 +131,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				_putws(L"[ + ] Events");
 				{
-					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 574875 + 4), 1, 0); //rechek
+					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 574879), 1, 0);
 
 					Post_Network_Data_Received_Manager.Redirect_Function(1, (void*)((unsigned __int64)Client_Module + 1596112), (void*)Redirected_Post_Network_Data_Received);
 
@@ -160,6 +162,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				_putws(L"[ + ] Animations");
 				{
 					Update_Animation_Manager.Redirect_Function(1, (void*)((unsigned __int64)Client_Module + 2037296), (void*)Redirected_Update_Animation);
+
+					Animation_Event_Manager.Redirect_Function(0, (void*)((unsigned __int64)Client_Module + 2096528), (void*)Redirected_Animation_Event);
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 2037345), 1, 235);
 
@@ -230,6 +234,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				_putws(L"[ + ] View Effects");
 				{
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 346153), 52, 144);
+
+					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 872452), 7, 144);
 				}
 
 				_putws(L"[ + ] Crosshair");
@@ -249,6 +255,9 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 2034560), 1, 195);
 				}
+
+				//debug
+				*(__int32*)((unsigned __int64)Client_Module + 0x5EE330 + 0x28) = 0;
 			}
 		}
 	}

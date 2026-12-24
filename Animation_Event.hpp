@@ -6,11 +6,6 @@ void Redirected_Animation_Event(void* Animation_State, __int32 Event)
 	{
 		if (Event == 3)
 		{
-			if (*(void**)((unsigned __int64)Animation_State + 72) != *(void**)((unsigned __int64)Client_Module + 6257816))
-			{
-				//td: extrapolate
-			}
-
 			return;
 		}
 	}

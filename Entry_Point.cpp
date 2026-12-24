@@ -46,6 +46,8 @@ void* Engine_Module;
 
 #include "Precache.hpp"
 
+#include "Calculate_Override_Model.hpp"
+
 __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, void* Reserved)
 {
 	if (Call_Reason == DLL_PROCESS_DETACH)
@@ -247,6 +249,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					Precache_Manager.Redirect_Function(0, (void*)((unsigned __int64)GetModuleHandleW(L"materialsystem.dll") + 32672), (void*)Redirected_Precache);
 
+					Calculate_Override_Model_Manager.Redirect_Function((void*)((unsigned __int64)Client_Module + 534320), (void*)Redirected_Calculate_Override_Model);
+
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 1826976), 1, 0);
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 1951621), 1, 235);
@@ -255,9 +259,6 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 2034560), 1, 195);
 				}
-
-				//debug
-				*(__int32*)((unsigned __int64)Client_Module + 0x5EE330 + 0x28) = 0;
 			}
 		}
 	}

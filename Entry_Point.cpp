@@ -135,7 +135,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Client_Module + 574879), 1, 0);
 
-					Post_Network_Data_Received_Manager.Redirect_Function(1, (void*)((unsigned __int64)Client_Module + 1596112), (void*)Redirected_Post_Network_Data_Received);
+					Post_Network_Data_Received_Manager.Redirect_Function(1, (void*)((unsigned __int64)Client_Module + 1610816), (void*)Redirected_Post_Network_Data_Received);
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Engine_Module + 600330), 1, 235);
 

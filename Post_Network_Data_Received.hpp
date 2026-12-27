@@ -9,19 +9,19 @@ struct Prediction_Field_Structure
 {
 	__int32 Type;
 
-	__int8 Additional_Bytes_1[40];
+	__int8 Additional_Bytes_1[12];
+
+	__int32 Offset[2];
+
+	__int8 Additional_Bytes_2[32];
 
 	struct Prediction_Descriptor_Structure* Descriptor;
 
 	__int32 Bytes;
 
-	__int8 Additional_Bytes_2[16];
+	__int8 Additional_Bytes_3[16];
 
 	float Tolerance;
-
-	__int32 Flat_Offset[2];
-
-	__int8 Additional_Bytes_3[2];
 };
 
 struct Prediction_Descriptor_Structure
@@ -71,7 +71,7 @@ void Predicton_Copy_Compare(void* Unknown_Parameter_1, void* Unknown_Parameter_2
 
 	if (Within_Tolerance * (Field->Tolerance != 0.f) == 1)
 	{
-		Byte_Manager::Copy_Bytes(1, (void*)((unsigned __int64)Get_Local_Player() + Prediction_Flat_Offsets[Field]), Field->Bytes, (void*)((unsigned __int64)Predicton_Copy.Source + Field->Flat_Offset[1]));
+		Byte_Manager::Copy_Bytes(1, (void*)((unsigned __int64)Get_Local_Player() + Prediction_Flat_Offsets[Field]), Field->Bytes, (void*)((unsigned __int64)Predicton_Copy.Source + Field->Offset[1]));
 	}
 }
 
@@ -101,7 +101,7 @@ void Collect_Prediction_Fields(Prediction_Descriptor_Structure* Descriptor, __in
 		{
 			Prediction_Field_Structure* Field = &Descriptor->Fields[Field_Number];
 
-			__int32 Offset = Base_Offset + Field->Flat_Offset[0];
+			__int32 Offset = Base_Offset + Field->Offset[0];
 
 			if (Offset * (Offset != 212) != 0)
 			{

@@ -1,3 +1,25 @@
+struct Interface_Structure
+{
+	__int8 Additional_Bytes_1[72];
+
+	char* String;
+
+	__int8 Additional_Bytes_2[4];
+
+	float Floating_Point;
+
+	__int32 Integer;
+
+	__int8 Additional_Bytes_3[36];
+
+	void Set_Integer(__int32 Integer)
+	{
+		using Set_Integer_Type = void(**)(Interface_Structure* Interface, __int32 Value);
+
+		(*Set_Integer_Type(*(unsigned __int64*)this + 96))(this, Integer);
+	}
+};
+
 Interface_Structure Interface_Commentator;
 
 void* Client_Module;

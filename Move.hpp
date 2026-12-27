@@ -14,7 +14,7 @@ void Redirected_Move(float Unknown_Parameter, __int8 Final)
 
 		using Fire_Events_Type = void(*)();
 
-		static void* Fire_Events = Byte_Manager::Find_Bytes(61442791308783, (unsigned __int8*)Engine_Module, 7283201772715103423);
+		static void* Fire_Events = Byte_Manager::Find_Bytes(420369382895, (unsigned __int8*)Engine_Module, 11927761789403098081ull);
 
 		Fire_Events_Type((unsigned __int64)Fire_Events)();
 

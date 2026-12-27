@@ -8,7 +8,7 @@ void Bruteforce_Reset_Memory_Tolerance()
 
 		if (Player_Data->Memory_Tolerance != 0)
 		{
-			Player_Data->Memory_Tolerance = Interface_Bruteforce_Memory_Tolerance.Get_Integer();
+			Player_Data->Memory_Tolerance = Interface_Bruteforce_Memory_Tolerance.Integer;
 		}
 
 		Player_Number += 1;
@@ -30,7 +30,7 @@ void Bruteforce_Reset_Tolerance()
 
 		if (Player_Data->Memory_Tolerance == 0)
 		{
-			Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Get_Integer();
+			Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Integer;
 		}
 
 		Player_Number += 1;
@@ -52,7 +52,7 @@ void Bruteforce_Reset()
 
 		Player_Data->Memory_Tolerance = 0;
 
-		Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Get_Integer();
+		Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Integer;
 
 		Player_Data->Shots_Fired = 0;
 

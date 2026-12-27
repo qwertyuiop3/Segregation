@@ -1,6 +1,6 @@
 __int8 Compute_Torso_Rotation(void* Animation_State, void* Studio_Header)
 {
-	if (Interface_Bruteforce.Get_Integer() == 1)
+	if (Interface_Bruteforce.Integer == 1)
 	{
 		void* Entity = *(void**)((unsigned __int64)Animation_State + 48);
 
@@ -12,7 +12,7 @@ __int8 Compute_Torso_Rotation(void* Animation_State, void* Studio_Header)
 			{
 				using Set_Pose_Parameter_Type = void(*)(void* Entity, void* Studio_Header, __int32 Parameter, float Value);
 
-				static void* Set_Pose_Parameter = Byte_Manager::Find_Bytes(1007, (unsigned __int8*)Client_Module, 12382850545958547287ull);
+				static void* Set_Pose_Parameter = Byte_Manager::Find_Bytes(65007, (unsigned __int8*)Client_Module, 12083955517331315155ull);
 
 				if (*(float*)((unsigned __int64)Animation_State + 140) == 180.f)
 				{

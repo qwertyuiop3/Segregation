@@ -27,27 +27,27 @@ void Redirected_Send_Move(void* Unknown_Parameter)
 {
 	(decltype(&Redirected_Send_Move)(Send_Move_Manager.Caller))(Unknown_Parameter);
 
-	static void* Send_Move_Return = (void*)((unsigned __int64)Byte_Manager::Find_Bytes(239, (unsigned __int8*)Engine_Module, 16801912347244827565ull) + 19);
+	static void* Send_Move_Return = Byte_Manager::Find_Bytes(225, (unsigned __int8*)Engine_Module, 7503331611664849685);
 
 	if (__builtin_return_address(0) == Send_Move_Return)
 	{
 		struct Message_Structure
 		{
-			__int8 Message[136];
+			__int8 Message[112];
 
 			void Construct(__int8* Data, unsigned __int32 Size)
 			{
 				Byte_Manager::Set_Bytes(1, Message, sizeof(Message), 0);
 
-				static void* Table = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(69596422721415, (unsigned __int8*)Engine_Module, 3827992606784973200), 3);
+				static void* Table = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(67965257607, (unsigned __int8*)Engine_Module, 10385335930601136229ull), 3);
 
 				*(void**)Message = Table;
 
-				*(void**)((unsigned __int64)Message + 104) = Data;
+				*(void**)((unsigned __int64)Message + 80) = Data;
 
-				*(__int32*)((unsigned __int64)Message + 112) = Size;
+				*(__int32*)((unsigned __int64)Message + 88) = Size;
 
-				*(__int32*)((unsigned __int64)Message + 116) = Size * 8;
+				*(__int32*)((unsigned __int64)Message + 92) = Size * 8;
 			}
 		};
 
@@ -81,7 +81,7 @@ void Redirected_Send_Move(void* Unknown_Parameter)
 
 			static void* Client = *(void**)Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(3700615, (unsigned __int8*)Engine_Module, 9962792283015153587ull), 3);
 
-			(*Write_Command_Type(*(unsigned __int64*)Client + 184))(Client, (void*)((unsigned __int64)&Message + 104), From_Command_Number, To_Command_Number, nullptr);
+			(*Write_Command_Type(*(unsigned __int64*)Client + 184))(Client, (void*)((unsigned __int64)&Message + 80), From_Command_Number, To_Command_Number, nullptr);
 
 			From_Command_Number = To_Command_Number;
 

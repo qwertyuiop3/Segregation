@@ -1,6 +1,6 @@
 void* Get_Engine()
 {
-	static void* Engine = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(136933539719, (unsigned __int8*)Engine_Module, 16409920955244565394ull), 3);
+	static void* Engine = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(524167, (unsigned __int8*)Engine_Module, 16272715970968101755ull), 3);
 
 	return Engine;
 }
@@ -35,7 +35,7 @@ struct Player_Data_Structure
 
 	__int8 Teleported;
 
-	__int8 Data[14792];
+	__int8 Data[14752];
 
 	struct Modification_Structure
 	{

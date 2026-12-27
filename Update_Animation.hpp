@@ -8,13 +8,13 @@ void Save_Player_Data(void* Data, void* Player, std::vector<Player_Data_Structur
 
 	Modifications_Data.clear();
 
-	void* Modification_Table = *(void**)((unsigned __int64)Player + 5688);
+	void* Modification_Table = *(void**)((unsigned __int64)Player + 5704);
 
 	Player_Data_Structure::Modification_Structure* Modifications = (Player_Data_Structure::Modification_Structure*)(*(unsigned __int64*)((unsigned __int64)Modification_Table + 16) + 24);
 
 	Modifications_Data.insert(Modifications_Data.end(), Modifications, &Modifications[*(__int16*)((unsigned __int64)Modification_Table + 38) + 1]);
 
-	Byte_Manager::Copy_Bytes(1, Animations_Data, sizeof(Player_Data_Structure::Animations_Data), *(void**)((unsigned __int64)Player + 13776));
+	Byte_Manager::Copy_Bytes(1, Animations_Data, sizeof(Player_Data_Structure::Animations_Data), *(void**)((unsigned __int64)Player + 13736));
 }
 
 void Redirected_Update_Animation(void* Player)

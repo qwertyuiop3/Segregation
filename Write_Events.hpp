@@ -20,7 +20,7 @@ void Redirected_Write_Events(void* Unknown_Parameter_1, void* Unknown_Parameter_
 
 			Player_Data->Memory_Tolerance = 0;
 
-			Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Get_Integer();
+			Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Integer;
 
 			Player_Data->Shots_Fired = 0;
 

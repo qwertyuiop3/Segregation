@@ -47,7 +47,7 @@ void Event_Processor(void* Unknown_Parameter, void* Event)
 
 						Player_Data->Memory_Tolerance = 0;
 
-						if (Interface_Commentator.Get_Integer() == 1)
+						if (Interface_Commentator.Integer == 1)
 						{
 							PlaySoundW((wchar_t*)Sounds_Laugh, nullptr, SND_ASYNC | SND_MEMORY);
 						}
@@ -66,7 +66,7 @@ void Event_Processor(void* Unknown_Parameter, void* Event)
 						{
 							if (Player_Data->Memory_Tolerance == 0)
 							{
-								if (Player_Data->Tolerance == Interface_Bruteforce_Tolerance.Get_Integer())
+								if (Player_Data->Tolerance == Interface_Bruteforce_Tolerance.Integer)
 								{
 									Player_Data->Switch_X ^= Player_Data->Shots_Fired == 0;
 
@@ -74,13 +74,13 @@ void Event_Processor(void* Unknown_Parameter, void* Event)
 								}
 								else
 								{
-									Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Get_Integer();
+									Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Integer;
 								}
 							}
 						}
 						else
 						{
-							if (Interface_Bruteforce_Memory_Tolerance.Get_Integer() != 0)
+							if (Interface_Bruteforce_Memory_Tolerance.Integer != 0)
 							{
 								if (Player_Data->Memory_Tolerance == 0)
 								{
@@ -89,14 +89,14 @@ void Event_Processor(void* Unknown_Parameter, void* Event)
 									Player_Data->Memorized_Y = Bruteforce_Angles[Player_Data->Shots_Fired];
 								}
 
-								Player_Data->Memory_Tolerance = Interface_Bruteforce_Memory_Tolerance.Get_Integer();
+								Player_Data->Memory_Tolerance = Interface_Bruteforce_Memory_Tolerance.Integer;
 							}
 						}
 					}
 
 					if (Name[0] == 'e')
 					{
-						if (Interface_Commentator.Get_Integer() == 1)
+						if (Interface_Commentator.Integer == 1)
 						{
 							PlaySoundW((wchar_t*)Sounds_Exclamation, nullptr, SND_ASYNC | SND_MEMORY);
 						}

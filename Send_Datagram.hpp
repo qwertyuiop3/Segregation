@@ -4,7 +4,7 @@ __int32 Redirected_Send_Datagram(void* Network_Channel, void* Unknown_Parameter)
 {
 	__int32 Sequence_Number = (decltype(&Redirected_Send_Datagram)(Send_Datagram_Manager.Caller))(Network_Channel, Unknown_Parameter);
 
-	static void* Send_Datagram_Return = Byte_Manager::Find_Bytes(387, (unsigned __int8*)Engine_Module, 16417728077454269531ull);
+	static void* Send_Datagram_Return = Byte_Manager::Find_Bytes(8413571, (unsigned __int8*)Engine_Module, 7825807786643912674);
 
 	if (__builtin_return_address(0) == Send_Datagram_Return)
 	{

@@ -73,9 +73,6 @@
     <ClInclude Include="Run_Command.hpp">
       <Filter>Header++</Filter>
     </ClInclude>
-    <ClInclude Include="Delimited_Interface.hpp">
-      <Filter>Header++</Filter>
-    </ClInclude>
     <ClInclude Include="Update_Animation_State.hpp">
       <Filter>Header++</Filter>
     </ClInclude>

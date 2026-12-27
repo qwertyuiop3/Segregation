@@ -64,7 +64,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 			}
 			else
 			{
-				Command->Buttons &= ~(*(__int32*)((unsigned __int64)Local_Player + 11332) & 2);
+				Command->Buttons &= ~(*(__int32*)((unsigned __int64)Local_Player + 11356) & 2);
 			}
 
 			if ((Command->Buttons & 262144) == 262144)
@@ -154,7 +154,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 			Move[2] = (Forward[2] * Forward_Move + Right[2] * Side_Move) - (Ladder_Normal[0] * Cross[1] - Ladder_Normal[1] * Cross[0]) * Normal_Move;
 		};
 
-		float* Ladder_Normal = (float*)((unsigned __int64)Local_Player + 11536);
+		float* Ladder_Normal = (float*)((unsigned __int64)Local_Player + 11560);
 
 		if (Move_Type == 2)
 		{
@@ -411,9 +411,9 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 		__int32 Choked_Commands = Get_Choked_Commands();
 
-		if (Choked_Commands >= Interface_Minimum_Choked_Commands.Get_Integer())
+		if (Choked_Commands >= Interface_Minimum_Choked_Commands.Integer)
 		{
-			if (Choked_Commands >= Interface_Maximum_Choked_Commands.Get_Integer())
+			if (Choked_Commands >= Interface_Maximum_Choked_Commands.Integer)
 			{
 				goto Send_Packet_Label;
 			}
@@ -443,7 +443,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 		using Get_Interpolation_Time_Type = float(*)();
 
-		static void* Get_Interpolation_Time = Byte_Manager::Find_Bytes(489591, (unsigned __int8*)Engine_Module, 7804435399762144143);
+		static void* Get_Interpolation_Time = Byte_Manager::Find_Bytes(489591, (unsigned __int8*)Engine_Module, 2757148467592335056);
 
 		float Interpolation_Time = Get_Interpolation_Time_Type((unsigned __int64)Get_Interpolation_Time)();
 
@@ -482,13 +482,13 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 					{
 						if (*(__int8*)((unsigned __int64)Entity + 215) == 0)
 						{
-							if (Interface_Aim_Team.Get_Integer() + (*(__int32*)((unsigned __int64)Entity + 228) != *(__int32*)((unsigned __int64)Local_Player + 228)) != 0)
+							if (Interface_Aim_Team.Integer + (*(__int32*)((unsigned __int64)Entity + 228) != *(__int32*)((unsigned __int64)Local_Player + 228)) != 0)
 							{
 								if (*(__int8*)((unsigned __int64)Entity + 514) == 0)
 								{
 									if ((*(__int32*)((unsigned __int64)Entity + 1104) & 32768) == 0)
 									{
-										if (*(__int32*)((unsigned __int64)Entity + 11416) == -1)
+										if (*(__int32*)((unsigned __int64)Entity + 11440) == -1)
 										{
 											double Entity_Time = *(double*)((unsigned __int64)Player_Data->Data + 176);
 
@@ -551,12 +551,12 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 			if (Weapon != nullptr)
 			{
-				Command->Buttons |= 8192 * (*(__int32*)((unsigned __int64)Weapon + 7208) == 0);
+				Command->Buttons |= 8192 * (*(__int32*)((unsigned __int64)Weapon + 7240) == 0);
 			}
 		}
 		else
 		{
-			if (__builtin_abs(*(__int32*)((unsigned __int64)Local_Player + 11560) - Shot_Tick_Number) * Global_Variables->Interval_Per_Tick > 0.5)
+			if (__builtin_abs(*(__int32*)((unsigned __int64)Local_Player + 11584) - Shot_Tick_Number) * Global_Variables->Interval_Per_Tick > 0.5)
 			{
 				if ((Command->Buttons & 2048) == 0)
 				{
@@ -622,7 +622,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 								void* Studio_Header = Get_Studio_Header_Type((unsigned __int64)Get_Studio_Header)(Target->Self);
 
-								void* Hitbox_Set = (void*)(*(unsigned __int64*)Studio_Header + *(__int32*)(*(unsigned __int64*)Studio_Header + 176) + 12 * *(__int32*)((unsigned __int64)Target->Self + 5832));
+								void* Hitbox_Set = (void*)(*(unsigned __int64*)Studio_Header + *(__int32*)(*(unsigned __int64*)Studio_Header + 176) + 12 * *(__int32*)((unsigned __int64)Target->Self + 5848));
 
 								auto Find_Hitbox_By_Group = [&](__int32 Group) -> void*
 								{
@@ -648,7 +648,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 									}
 								};
 
-								void* Hitbox = Find_Hitbox_By_Group(Interface_Aim_Group.Get_Integer());
+								void* Hitbox = Find_Hitbox_By_Group(Interface_Aim_Group.Integer);
 
 								if (Hitbox != nullptr)
 								{
@@ -656,11 +656,11 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 									struct Frame_Data_Structure
 									{
-										__int8 Data[14792];
+										__int8 Data[sizeof(Player_Data_Structure::Data)];
 
 										std::vector<Player_Data_Structure::Modification_Structure> Modifications_Data;
 
-										__int8 Animations_Data[336];
+										__int8 Animations_Data[sizeof(Player_Data_Structure::Animations_Data)];
 									};
 
 									static Frame_Data_Structure Frame_Data;
@@ -694,7 +694,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 										__int8 Additional_Bytes_6[4];
 									};
 
-									if (Interface_Extrapolation.Get_Integer() == 1)
+									if (Interface_Extrapolation.Integer == 1)
 									{
 										if ((Target->Valid ^ 1) + Player_Data->Teleported != 0)
 										{
@@ -716,7 +716,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 													Set_Ground_Entity_Type((unsigned __int64)Set_Ground_Entity)(Target->Self, (Flags & 1) == 1 ? *(void**)Entity_List : nullptr);
 
-													*(__int8*)((unsigned __int64)Target->Self + 10704) = (Flags & 2) == 2;
+													*(__int8*)((unsigned __int64)Target->Self + 10728) = (Flags & 2) == 2;
 
 													using Perform_Trace_Type = void(**)(void* Movement, float* Start, float* End, __int32 Mask, __int32 Group, Trace_Structure* Trace);
 
@@ -793,9 +793,9 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 													Target_Command.Buttons |= 4 * ((Flags & 2) == 2);
 
-													*(__int32*)((unsigned __int64)Target->Self + 10728) = Target_Command.Buttons;
+													*(__int32*)((unsigned __int64)Target->Self + 10752) = Target_Command.Buttons;
 
-													*(float*)((unsigned __int64)Target->Self + 11232) = *(float*)((unsigned __int64)Target->Self + 11428);
+													*(float*)((unsigned __int64)Target->Self + 11256) = *(float*)((unsigned __int64)Target->Self + 11452);
 
 													if (*(__int8*)((unsigned __int64)Target->Self + 508) == 9)
 													{
@@ -836,11 +836,11 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 																}
 															}
 
-															Byte_Manager::Copy_Bytes(1, (float*)((unsigned __int64)Target->Self + 11536), sizeof(Trace.Normal), Trace.Normal);
+															Byte_Manager::Copy_Bytes(1, (float*)((unsigned __int64)Target->Self + 11560), sizeof(Trace.Normal), Trace.Normal);
 														}
 													}
 
-													Byte_Manager::Copy_Bytes(1, Target_Command.Angles, sizeof(float[2]), (float*)((unsigned __int64)Target->Self + 13784));
+													Byte_Manager::Copy_Bytes(1, Target_Command.Angles, sizeof(float[2]), (float*)((unsigned __int64)Target->Self + 13774));
 
 													*(__int16*)((unsigned __int64)Prediction + 12) = 1;
 
@@ -848,7 +848,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 													Extrapolate_Target_Label:
 													{
-														Correct_Movement(Target_Command.Angles, *(__int8*)((unsigned __int64)Target->Self + 508), Target_Command.Move, (float*)((unsigned __int64)Target->Self + 336), (float*)((unsigned __int64)Target->Self + 11536), &Target_Command.Buttons);
+														Correct_Movement(Target_Command.Angles, *(__int8*)((unsigned __int64)Target->Self + 508), Target_Command.Move, (float*)((unsigned __int64)Target->Self + 336), (float*)((unsigned __int64)Target->Self + 11560), &Target_Command.Buttons);
 
 														Redirected_Run_Command(Prediction, Target->Self, &Target_Command, Move_Helper);
 
@@ -890,9 +890,16 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 												{
 													__int32 Handle = *(__int32*)((unsigned __int64)Data + Field->Offset + Handle_Offset);
 
-													if (Handle == *(__int32*)((unsigned __int64)Entity_List + 8 + ((Handle & 16383) << 5)))
+													if (Handle == -1)
 													{
 														Byte_Manager::Copy_Bytes(1, (void*)((unsigned __int64)Target->Self + Field->Offset + Handle_Offset), 4, &Handle);
+													}
+													else
+													{
+														if (Handle >> 14 == *(__int32*)((unsigned __int64)Entity_List + 8 + ((Handle & 16383) << 5)))
+														{
+															Byte_Manager::Copy_Bytes(1, (void*)((unsigned __int64)Target->Self + Field->Offset + Handle_Offset), 4, &Handle);
+														}
 													}
 
 													Handle_Offset += 4;
@@ -930,20 +937,23 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 												{
 													if (Modification->Type == 6)
 													{
-														if (Modification->Integer != *(__int32*)((unsigned __int64)Entity_List + 8 + ((Modification->Integer & 16383) << 5)))
+														if (Modification->Integer != -1)
 														{
-															goto Traverse_Modifications_Label;
+															if (Modification->Integer >> 14 != *(__int32*)((unsigned __int64)Entity_List + 8 + ((Modification->Integer & 16383) << 5)))
+															{
+																goto Traverse_Modifications_Label;
+															}
 														}
 													}
 
-													Byte_Manager::Copy_Bytes(1, &((Player_Data_Structure::Modification_Structure*)(*(unsigned __int64*)(*(unsigned __int64*)((unsigned __int64)Target->Self + 5688) + 16) + 24))[Modification_Number - 1], sizeof(Player_Data_Structure::Modification_Structure), (void*)Modification);
+													Byte_Manager::Copy_Bytes(1, &((Player_Data_Structure::Modification_Structure*)(*(unsigned __int64*)(*(unsigned __int64*)((unsigned __int64)Target->Self + 5704) + 16) + 24))[Modification_Number - 1], sizeof(Player_Data_Structure::Modification_Structure), (void*)Modification);
 												}
 
 												goto Traverse_Modifications_Label;
 											}
 										}
 
-										Byte_Manager::Copy_Bytes(1, *(void**)((unsigned __int64)Target->Self + 13776), sizeof(Player_Data_Structure::Animations_Data), Animations_Data);
+										Byte_Manager::Copy_Bytes(1, *(void**)((unsigned __int64)Target->Self + 13736), sizeof(Player_Data_Structure::Animations_Data), Animations_Data);
 									};
 
 									if (Target->Valid == 1)
@@ -951,7 +961,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 										Restore_Player_Data(Player_Data->Data, Player_Data->Modifications_Data, Player_Data->Animations_Data);
 									}
 
-									Compute_Torso_Rotation(*(void**)((unsigned __int64)Target->Self + 13776), Studio_Header);
+									Compute_Torso_Rotation(*(void**)((unsigned __int64)Target->Self + 13736), Studio_Header);
 
 									using Invalidate_Cache_Type = void(*)(void* Entity);
 
@@ -969,13 +979,13 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 										{
 											struct alignas(16) Ray_Structure
 											{
-												__int8 Ray[80];
+												__int8 Ray[65];
 
 												void Initialize(float* Start, float* End)
 												{
-													Byte_Manager::Set_Bytes(1, Ray, sizeof(Ray), 0);
+													Byte_Manager::Copy_Bytes(1, Ray, sizeof(float[3]), Start);
 
-													Byte_Manager::Copy_Bytes(1, (float*)Ray, sizeof(float[3]), Start);
+													Byte_Manager::Set_Bytes(1, (void*)((unsigned __int64)Ray + 12), sizeof(Ray) - 12, 0);
 
 													float Delta[3] =
 													{
@@ -988,9 +998,9 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 													Byte_Manager::Copy_Bytes(1, (float*)((unsigned __int64)Ray + 16), sizeof(Delta), Delta);
 
-													*(__int8*)((unsigned __int64)Ray + 72) = 1;
+													*(__int8*)((unsigned __int64)Ray + 64) = 1;
 
-													*(__int8*)((unsigned __int64)Ray + 73) = __builtin_fabsf(Delta[0]) + __builtin_fabsf(Delta[1]) + __builtin_fabsf(Delta[2]) != 0.f;
+													*(__int8*)((unsigned __int64)Ray + 65) = __builtin_fabsf(Delta[0]) + __builtin_fabsf(Delta[1]) + __builtin_fabsf(Delta[2]) != 0.f;
 												}
 											};
 
@@ -1005,7 +1015,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 											using Perform_Trace_Type = void(**)(void* Tracer, Ray_Structure* Ray, __int32 Mask, Filter_Structure* Filter, Trace_Structure* Trace);
 
-											static void* Tracer = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(34351873927, (unsigned __int8*)Engine_Module, 2998748780310145851), 3);
+											static void* Tracer = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(34351873927, (unsigned __int8*)Engine_Module, 5479928710108177271), 3);
 
 											Ray_Structure Ray;
 
@@ -1034,16 +1044,16 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 											{
 												using Clip_Trace_Type = void(*)(float* Start, float* End, __int32 Mask, Filter_Structure* Filter, Trace_Structure* Trace);
 
-												static void* Clip_Trace = Byte_Manager::Find_Bytes(2047, (unsigned __int8*)Client_Module, 1493190178319228767);
+												static void* Clip_Trace = Byte_Manager::Find_Bytes(8388079, (unsigned __int8*)Client_Module, 11372293567939513175ull);
 
 												Clip_Trace_Type((unsigned __int64)Clip_Trace)(Eye_Position, End, 1174421507, &Filter, &Trace);
 											}
 
 											if (Trace.Entity == Target->Self)
 											{
-												if (Interface_Aim_Intersection.Get_Integer() == 0)
+												if (Interface_Aim_Intersection.Integer == 0)
 												{
-													return Trace.Group == Interface_Aim_Group.Get_Integer();
+													return Trace.Group == Interface_Aim_Group.Integer;
 												}
 
 												return 1;
@@ -1096,7 +1106,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 											Bones[Bone][1][0] * Hitbox_Center[0] + Bones[Bone][1][1] * Hitbox_Center[1] + Bones[Bone][1][2] * Hitbox_Center[2] + Bones[Bone][1][3],
 
-											*Hitbox_Z_Extremes[0] + (*Hitbox_Z_Extremes[1] - *Hitbox_Z_Extremes[0]) * Interface_Aim_Height.Get_Floating_Point() + Bones[Bone][2][3]
+											*Hitbox_Z_Extremes[0] + (*Hitbox_Z_Extremes[1] - *Hitbox_Z_Extremes[0]) * Interface_Aim_Height.Floating_Point + Bones[Bone][2][3]
 										};
 
 										Command->Forward[0] = Target_Origin[0] - Eye_Position[0];
@@ -1120,21 +1130,27 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 											{
 												__int8 Message[64];
 
-												void Construct(char* Name, char* Value)
+												void Construct(char(*Data)[260])
 												{
-													using Construct_Type = void(*)(void* Message, char* Name, char* Value);
+													Byte_Manager::Set_Bytes(1, Message, sizeof(Message), 0);
 
-													static void* Construct = Byte_Manager::Find_Bytes(266820880367, (unsigned __int8*)Engine_Module, 6818492064881842076);
+													static void* Table = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(63367, (unsigned __int8*)Engine_Module, 7225005330345103473), 3);
 
-													Construct_Type((unsigned __int64)Construct)(this, Name, Value);
+													*(void**)Message = Table;
+
+													*(__int8*)((unsigned __int64)Message + 8) = 1;
+
+													using Append_Type = __int32(*)(void* Buffer, void* Unknown_Parameter, void* Data);
+
+													static void* Append = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(520161, (unsigned __int8*)Engine_Module, 17326976298467606783ull), 1);
+
+													Append_Type((unsigned __int64)Append)((void*)((unsigned __int64)Message + 32), nullptr, Data);
 												}
 											};
 
 											Message_Structure Message;
 
-											char Value[2] = { (char)('0' + Target->Valid) };
-
-											Message.Construct((char*)"cl_lagcompensation", Value);
+											Message.Construct((char[2][260]){ "cl_lagcompensation", { (char)('0' + Target->Valid) } });
 
 											using Write_Message_Type = __int8(**)(void* Message, void* Buffer);
 
@@ -1142,7 +1158,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 											Command->Context = Command->Buttons |= 1;
 
-											if (Interface_Bruteforce.Get_Integer() == 1)
+											if (Interface_Bruteforce.Integer == 1)
 											{
 												if (Player_Data->Priority != -2)
 												{
@@ -1156,7 +1172,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 															Player_Data->Switch_X ^= Player_Data->Shots_Fired == 0;
 
-															Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Get_Integer();
+															Player_Data->Tolerance = Interface_Bruteforce_Tolerance.Integer;
 														}
 														else
 														{
@@ -1205,7 +1221,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 							Command->Context = In_Attack = Send_Packet = 1;
 
-							Shot_Tick_Number = *(__int32*)((unsigned __int64)Local_Player + 11560);
+							Shot_Tick_Number = *(__int32*)((unsigned __int64)Local_Player + 11584);
 						}
 					}
 				}
@@ -1218,7 +1234,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 		if (Sorted_Target_List.size() != 0)
 		{
-			Command->Angles[0] = Interface_Angle_X.Get_Floating_Point();
+			Command->Angles[0] = Interface_Angle_X.Floating_Point;
 
 			float* Target_Origin = (float*)((unsigned __int64)Sorted_Target_List.at(0).Self + 1080);
 
@@ -1233,16 +1249,16 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 			{
 				if ((Command->Command_Number % 2) == 0)
 				{
-					Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_First_Choked_Angle_Y.Get_Floating_Point();
+					Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_First_Choked_Angle_Y.Floating_Point;
 				}
 				else
 				{
-					Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_Second_Choked_Angle_Y.Get_Floating_Point();
+					Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_Second_Choked_Angle_Y.Floating_Point;
 				}
 			}
 			else
 			{
-				Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_Angle_Y.Get_Floating_Point();
+				Command->Angles[1] = __builtin_atan2f(Direction[1], Direction[0]) * 180.f / 3.1415927f + Interface_Angle_Y.Floating_Point;
 			}
 		}
 
@@ -1259,7 +1275,7 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 			Byte_Manager::Copy_Bytes(1, Update_Animation_Angles, sizeof(Update_Animation_Angles), Command->Angles);
 		}
 
-		*(__int8*)((unsigned __int64)Stack + 312) = Send_Packet;
+		*(__int8*)((unsigned __int64)Stack + 328) = Send_Packet;
 	}
 
 	Copy_Command_Manager.Special_Call(Unknown_Parameter, Command);

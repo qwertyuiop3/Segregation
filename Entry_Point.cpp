@@ -6,8 +6,6 @@
 
 void* Engine_Module;
 
-#include "Delimited_Interface.hpp"
-
 #include "Extended_Interface.hpp"
 
 #include "Post_Network_Data_Received.hpp"
@@ -64,7 +62,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 	{
 		if (Call_Reason == DLL_PROCESS_ATTACH)
 		{
-			if (GetModuleHandleW(L"gmod.exe") == nullptr)
+			if (GetModuleHandleW(L"gmod_win64.exe") == nullptr)
 			{
 				DWORD Identifier;
 
@@ -125,11 +123,25 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					using Install_Interface_Handler_Type = void(*)(Interface_Structure* Interface, void* Handler, __int8 Invoke);
 
-					void* Install_Interface_Handler = Byte_Manager::Find_Bytes(15855, (unsigned __int8*)Engine_Module, 9489070461722959066ull);
+					void* Install_Interface_Handler = Byte_Manager::Find_Bytes(1015, (unsigned __int8*)Engine_Module, 1148686477859223726);
 
-					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)(Find_Interface((char*)"sv_cheats"), (void*)Force_Interface_Value, 1);
+					auto Find_Interface = [](char* Name) -> Interface_Structure*
+					{
+						using Find_Interface_Type = Interface_Structure*(**)(void* Interface, char* Name);
 
-					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)(Find_Interface((char*)"sv_allowcslua"), (void*)Force_Interface_Value, 1);
+						static void* Interface = *(void**)Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(8071, (unsigned __int8*)Engine_Module, 13509016478911313693ull), 3);
+
+						return (*Find_Interface_Type(*(unsigned __int64*)Interface + 96))(Interface, Name);
+					};
+
+					auto Force_Interface = [](Interface_Structure* Interface)
+					{
+						((Interface_Structure*)((unsigned __int64)Interface - 48))->Set_Integer(1);
+					};
+
+					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)(Find_Interface((char*)"sv_cheats"), (void*)Force_Interface, 1);
+
+					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)(Find_Interface((char*)"sv_allowcslua"), (void*)Force_Interface, 1);
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Byte_Manager::Find_Bytes(4832327113591360991, (unsigned __int8*)Engine_Module, 8537831801160118899) - 9), 1, 235);
 				}
@@ -141,15 +153,15 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				_putws(L"[ + ] Events");
 				{
-					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(16777185, (unsigned __int8*)Client_Module, 12126569767325379908ull), 1, 195);
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(133005574113, (unsigned __int8*)Client_Module, 11359518422779796713ull), 1, 195);
 
-					Post_Network_Data_Received_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(2047, (unsigned __int8*)Client_Module, 5509070456773632119), (void*)Redirected_Post_Network_Data_Received);
+					Post_Network_Data_Received_Manager.Redirect_Function(2, Byte_Manager::Find_Bytes(503, (unsigned __int8*)Client_Module, 1143386746838137474), (void*)Redirected_Post_Network_Data_Received);
 
 					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(508445, (unsigned __int8*)Engine_Module, 15315303757620206820ull), 1, 235);
 
 					using Add_Listener_Type = __int8(*)(void* Event_Manager, void* Listener, char* Event, void* Unknown_Parameter);
 
-					void* Add_Listener = Byte_Manager::Find_Bytes(253935, (unsigned __int8*)Engine_Module, 8835901034313384778);
+					void* Add_Listener = Byte_Manager::Find_Bytes(1015279, (unsigned __int8*)Engine_Module, 1953663849840067532);
 
 					void* Event_Manager = Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(31623, (unsigned __int8*)Engine_Module, 11190410533011393613ull), 3);
 
@@ -169,9 +181,9 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					*(void**)((unsigned __int64)Byte_Manager::Solve_Relative(Byte_Manager::Find_Bytes(7918423844548743, (unsigned __int8*)Client_Module, 15881718154251215618ull), 3) + 48) = (void*)Redirected_Set_Tick_Number;
 
-					Write_Events_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(490991, (unsigned __int8*)Engine_Module, 15776377068302235188ull), (void*)Redirected_Write_Events);
+					Write_Events_Manager.Redirect_Function(3, Byte_Manager::Find_Bytes(245231, (unsigned __int8*)Engine_Module, 8901239808980345284), (void*)Redirected_Write_Events);
 
-					Shutdown_Manager.Redirect_Function(1, Byte_Manager::Find_Bytes(3567, (unsigned __int8*)Engine_Module, 15346061040490566347ull), (void*)Redirected_Shutdown);
+					Shutdown_Manager.Redirect_Function(1, Byte_Manager::Find_Bytes(3567, (unsigned __int8*)Engine_Module, 17780442503451856416ull), (void*)Redirected_Shutdown);
 
 					Post_Data_Update_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(2129702994911, (unsigned __int8*)Client_Module, 8519043785474729670), (void*)Redirected_Post_Data_Update);
 				}
@@ -189,7 +201,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Update_Animation_State_Manager.Redirect_Function(1, Byte_Manager::Find_Bytes(16653807, (unsigned __int8*)Client_Module, 11528163788009019714ull), (void*)Redirected_Update_Animation_State);
 
-					Compute_Torso_Rotation_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(2138553279, (unsigned __int8*)Client_Module, 1594218614869091810), (void*)Redirected_Compute_Torso_Rotation);
+					Compute_Torso_Rotation_Manager.Redirect_Function(2, Byte_Manager::Find_Bytes(260079, (unsigned __int8*)Client_Module, 8667922453011544524), (void*)Redirected_Compute_Torso_Rotation);
 
 					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(2031, (unsigned __int8*)Client_Module, 12095624162194331321ull), 1, 195);
 
@@ -198,7 +210,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				_putws(L"[ + ] Prediction");
 				{
-					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(33348587037, (unsigned __int8*)Client_Module, 15603247578755587463ull), 1, 235);
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(4201298536623645, (unsigned __int8*)Client_Module, 5514161909843501423), 1, 235);
 
 					Fire_Bullets_Manager.Redirect_Function(2, Byte_Manager::Find_Bytes(231359, (unsigned __int8*)Client_Module, 4027704381885905114), (void*)Redirected_Fire_Bullets);
 				}
@@ -207,15 +219,15 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					Read_Packets_Manager.Redirect_Function(0, (void*)((unsigned __int64)Byte_Manager::Find_Bytes(1207984527359656951, (unsigned __int8*)Engine_Module, 791890331715239353) - 6), (void*)Redirected_Read_Packets);
 
-					Move_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(266406015, (unsigned __int8*)Engine_Module, 3194732367554632559), (void*)Redirected_Move);
+					Move_Manager.Redirect_Function(3, Byte_Manager::Find_Bytes(520635375, (unsigned __int8*)Engine_Module, 9846176233510142745ull), (void*)Redirected_Move);
 
-					unsigned __int8 Send_Move_Bytes[5] = { 233, 210 };
+					unsigned __int8 Send_Move_Bytes[5] = { 233, 208 };
 
-					Byte_Manager::Copy_Bytes(0, Byte_Manager::Find_Bytes(895, (unsigned __int8*)Engine_Module, 14445930051567068677ull), sizeof(Send_Move_Bytes), Send_Move_Bytes);
+					Byte_Manager::Copy_Bytes(0, Byte_Manager::Find_Bytes(57791, (unsigned __int8*)Engine_Module, 8897245243691519748), sizeof(Send_Move_Bytes), Send_Move_Bytes);
 
 					Send_Move_Manager.Redirect_Function(2, Byte_Manager::Find_Bytes(3599, (unsigned __int8*)Engine_Module, 14280183856799702616ull), (void*)Redirected_Send_Move);
 
-					Send_Datagram_Manager.Redirect_Function(1, Byte_Manager::Find_Bytes(139263, (unsigned __int8*)Engine_Module, 17532321279309914820ull), (void*)Redirected_Send_Datagram);
+					Send_Datagram_Manager.Redirect_Function(3, Byte_Manager::Find_Bytes(17407, (unsigned __int8*)Engine_Module, 9672526015701499693ull), (void*)Redirected_Send_Datagram);
 
 					Packet_Start_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(502260163, (unsigned __int8*)Engine_Module, 1280923722067716817), (void*)Redirected_Packet_Start);
 				}
@@ -224,7 +236,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(31, (unsigned __int8*)Client_Module, 7935025703931082227), 4, 144);
 
-					Copy_Command_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(28911, (unsigned __int8*)Client_Module, 1688862236286034043), (void*)Redirected_Copy_Command);
+					Copy_Command_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(3615, (unsigned __int8*)Client_Module, 18058574481766034991ull), (void*)Redirected_Copy_Command);
 				}
 
 				_putws(L"[ + ] View Effects");
@@ -233,7 +245,7 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(536865293, (unsigned __int8*)Client_Module, 9147949097379576542), 1, 235);
 
-					Run_Command_Manager.Redirect_Function(4, Byte_Manager::Find_Bytes(8052522479, (unsigned __int8*)Client_Module, 11309921798514847033ull), (void*)Redirected_Run_Command);
+					Run_Command_Manager.Redirect_Function(4, Byte_Manager::Find_Bytes(68182064623, (unsigned __int8*)Client_Module, 8871890222977085067), (void*)Redirected_Run_Command);
 				}
 
 				_putws(L"[ + ] Crosshair");
@@ -249,9 +261,9 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 				{
 					Precache_Manager.Redirect_Function(0, Byte_Manager::Find_Bytes(12844527, (unsigned __int8*)GetModuleHandleW(L"materialsystem.dll"), 2598717569647867724), (void*)Redirected_Precache);
 
-					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(445, (unsigned __int8*)Client_Module, 16324833799701554475ull), 1, 116);
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(957, (unsigned __int8*)Client_Module, 14312008612774181316ull), 1, 116);
 
-					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(377783, (unsigned __int8*)Client_Module, 7897095185544665575), 4, 144);
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(555127, (unsigned __int8*)Client_Module, 17982265685461189685ull), 4, 144);
 				}
 			}
 		}

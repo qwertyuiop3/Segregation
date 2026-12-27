@@ -85,7 +85,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bruteforce.hpp" />
-    <ClInclude Include="Delimited_Interface.hpp" />
     <ClInclude Include="Send_Datagram.hpp" />
     <ClInclude Include="Set_Simulation_Time.hpp" />
     <ClInclude Include="Extended_Interface.hpp" />

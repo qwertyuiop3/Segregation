@@ -240,23 +240,32 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 				Traverse_Solutions_Label:
 				{
-					Ladder_Move[0][0] = (Ladder_Move[0][0] * Solutions[Solution_Number][0]) - Desired_Move[0];
+					float Solution_Move[3][3] =
+					{
+						{
+							(Ladder_Move[0][0] * Solutions[Solution_Number][0]) - Desired_Move[0],
 
-					Ladder_Move[0][1] = (Ladder_Move[0][1] * Solutions[Solution_Number][0]) - Desired_Move[1];
+							(Ladder_Move[0][1] * Solutions[Solution_Number][0]) - Desired_Move[1],
 
-					Ladder_Move[0][2] = (Ladder_Move[0][2] * Solutions[Solution_Number][0]) - Desired_Move[2];
+							(Ladder_Move[0][2] * Solutions[Solution_Number][0]) - Desired_Move[2]
+						},
 
-					Ladder_Move[1][0] = Ladder_Move[1][0] * Solutions[Solution_Number][1];
+						{
+							Ladder_Move[1][0] * Solutions[Solution_Number][1],
 
-					Ladder_Move[1][1] = Ladder_Move[1][1] * Solutions[Solution_Number][1];
+							Ladder_Move[1][1] * Solutions[Solution_Number][1],
 
-					Ladder_Move[1][2] = Ladder_Move[1][2] * Solutions[Solution_Number][1];
+							Ladder_Move[1][2] * Solutions[Solution_Number][1]
+						},
 
-					Ladder_Move[2][0] = Ladder_Move[2][0] * Solutions[Solution_Number][1];
+						{
+							Ladder_Move[2][0] * Solutions[Solution_Number][1],
 
-					Ladder_Move[2][1] = Ladder_Move[2][1] * Solutions[Solution_Number][1];
+							Ladder_Move[2][1] * Solutions[Solution_Number][1],
 
-					Ladder_Move[2][2] = Ladder_Move[2][2] * Solutions[Solution_Number][1];
+							Ladder_Move[2][2] * Solutions[Solution_Number][1]
+						}
+					};
 
 					auto Calculate_Deviation = [&](float Rotation) -> float
 					{
@@ -264,11 +273,11 @@ void Copy_Command(void* Unknown_Parameter, Command_Structure* Command, void* Sta
 
 						float Deviation[3] =
 						{
-							Ladder_Move[0][0] + (Ladder_Move[1][0] * Side[0] - Ladder_Move[2][0] * Side[1]),
+							Solution_Move[0][0] + (Solution_Move[1][0] * Side[0] - Solution_Move[2][0] * Side[1]),
 
-							Ladder_Move[0][1] + (Ladder_Move[1][1] * Side[0] - Ladder_Move[2][1] * Side[1]),
+							Solution_Move[0][1] + (Solution_Move[1][1] * Side[0] - Solution_Move[2][1] * Side[1]),
 
-							Ladder_Move[0][2] + (Ladder_Move[1][2] * Side[0] - Ladder_Move[2][2] * Side[1])
+							Solution_Move[0][2] + (Solution_Move[1][2] * Side[0] - Solution_Move[2][2] * Side[1])
 						};
 
 						return __builtin_fabsf(Deviation[0]) + __builtin_fabsf(Deviation[1]) + __builtin_fabsf(Deviation[2]);

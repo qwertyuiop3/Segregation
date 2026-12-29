@@ -8,6 +8,8 @@ void* Engine_Module;
 
 #include "Extended_Interface.hpp"
 
+std::flat_set<Interface_Structure*> Forced_Interfaces;
+
 #include "Post_Network_Data_Received.hpp"
 
 #include "Sounds.hpp"
@@ -119,8 +121,10 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				Engine_Module = GetModuleHandleW(L"engine.dll");
 
-				_putws(L"[ + ] Delimit Interface");
+				_putws(L"[ + ] Extend Interface");
 				{
+					Implement_Extended_Interface();
+
 					using Install_Interface_Handler_Type = void(*)(Interface_Structure* Interface, void* Handler, __int8 Invoke);
 
 					void* Install_Interface_Handler = Byte_Manager::Find_Bytes(1015, (unsigned __int8*)Engine_Module, 1148686477859223726);
@@ -132,6 +136,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 					auto Force_Interface = [](Interface_Structure* Interface)
 					{
 						((Interface_Structure*)((unsigned __int64)Interface - 48))->Set_Integer(1);
+
+						Forced_Interfaces.insert(Interface);
 					};
 
 					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)((*Find_Interface_Type(*(unsigned __int64*)Interface + 96))(Interface, (char*)"sv_cheats"), (void*)Force_Interface, 1);
@@ -139,11 +145,6 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)((*Find_Interface_Type(*(unsigned __int64*)Interface + 96))(Interface, (char*)"sv_allowcslua"), (void*)Force_Interface, 1);
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Byte_Manager::Find_Bytes(4832327113591360991, (unsigned __int8*)Engine_Module, 8537831801160118899) - 9), 1, 235);
-				}
-
-				_putws(L"[ + ] Extend Interface");
-				{
-					Implement_Extended_Interface();
 				}
 
 				_putws(L"[ + ] Events");

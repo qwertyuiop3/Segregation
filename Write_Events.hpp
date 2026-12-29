@@ -8,20 +8,6 @@ void Redirected_Write_Events(void* Unknown_Parameter_1, void* Unknown_Parameter_
 
 	if (*(__int32*)State != 6)
 	{
-		std::basic_const_iterator Forced_Interface = Forced_Interfaces.begin();
-
-		Traverse_Forced_Interfaces_Label:
-		{
-			if (Forced_Interface != Forced_Interfaces.end())
-			{
-				free(std::exchange(*(void**)((unsigned __int64)Forced_Interface[0] + 72), nullptr));
-
-				Forced_Interface += 1;
-
-				goto Traverse_Forced_Interfaces_Label;
-			}
-		}
-
 		__int32 Player_Number = 0;
 
 		Traverse_Players_Data_Label:

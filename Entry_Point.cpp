@@ -8,8 +8,6 @@ void* Engine_Module;
 
 #include "Extended_Interface.hpp"
 
-std::flat_set<Interface_Structure*> Forced_Interfaces;
-
 #include "Post_Network_Data_Received.hpp"
 
 #include "Sounds.hpp"
@@ -127,6 +125,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					Implement_Extended_Interface();
 
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(489591, (unsigned __int8*)Client_Module, 7804435399762144143), 1, 195);
+
 					using Install_Interface_Handler_Type = void(*)(Interface_Structure* Interface, void* Handler, __int8 Invoke);
 
 					void* Install_Interface_Handler = Byte_Manager::Find_Bytes(1015, (unsigned __int8*)Engine_Module, 1148686477859223726);
@@ -137,11 +137,9 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 					auto Force_Interface = [](Interface_Structure* Interface)
 					{
+						*(__int32*)((unsigned __int64)Interface - 8) &= ~8192;
+
 						((Interface_Structure*)((unsigned __int64)Interface - 48))->Set_Integer(1);
-
-						free(std::exchange(*(void**)((unsigned __int64)Forced_Interface[0] + 72), nullptr));
-
-						Forced_Interfaces.insert(Interface);
 					};
 
 					Install_Interface_Handler_Type((unsigned __int64)Install_Interface_Handler)((*Find_Interface_Type(*(unsigned __int64*)Interface + 96))(Interface, (char*)"sv_cheats"), (void*)Force_Interface, 1);

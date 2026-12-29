@@ -113,8 +113,12 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				Engine_Module = GetModuleHandleW(L"engine.dll");
 
-				_putws(L"[ + ] Delimit Interface");
+				_putws(L"[ + ] Extend Interface");
 				{
+					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Engine_Module + 2654725), 2, 144);
+
+					Implement_Extended_Interface();
+
 					unsigned __int8 Cheat_Flag_Bytes[5] = { 254, 64, 88, 144, 235 };
 
 					Byte_Manager::Copy_Bytes(0, (void*)((unsigned __int64)Engine_Module + 1309014), sizeof(Cheat_Flag_Bytes), Cheat_Flag_Bytes);
@@ -122,13 +126,6 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 					*(__int8*)((unsigned __int64)Engine_Module + 7540104) = 1;
 
 					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Engine_Module + 1550922), 1, 235);
-				}
-
-				_putws(L"[ + ] Extend Interface");
-				{
-					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int64)Engine_Module + 2654725), 2, 144);
-
-					Implement_Extended_Interface();
 				}
 
 				_putws(L"[ + ] Events");

@@ -123,6 +123,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				_putws(L"[ + ] Extend Interface");
 				{
+					Byte_Manager::Set_Bytes(0, Byte_Manager::Find_Bytes(1911, (unsigned __int8*)Engine_Module, 13386504160131412161ull), 4, 144);
+
 					Implement_Extended_Interface();
 
 					using Install_Interface_Handler_Type = void(*)(Interface_Structure* Interface, void* Handler, __int8 Invoke);
@@ -136,6 +138,8 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 					auto Force_Interface = [](Interface_Structure* Interface)
 					{
 						((Interface_Structure*)((unsigned __int64)Interface - 48))->Set_Integer(1);
+
+						free(std::exchange(*(void**)((unsigned __int64)Forced_Interface[0] + 72), nullptr));
 
 						Forced_Interfaces.insert(Interface);
 					};

@@ -14,7 +14,7 @@ void Redirected_Write_Events(void* Unknown_Parameter_1, void* Unknown_Parameter_
 		{
 			if (Forced_Interface != Forced_Interfaces.end())
 			{
-				*(void**)((unsigned __int64)Forced_Interface[0] + 72) = nullptr;
+				free(std::exchange(*(void**)((unsigned __int64)Forced_Interface[0] + 72), nullptr));
 
 				Forced_Interface += 1;
 
